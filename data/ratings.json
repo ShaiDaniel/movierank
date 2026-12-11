@@ -6214,6 +6214,20 @@
    "holdsUp": 5
   }
  },
+ "1130730": {
+  "verdict": "should",
+  "updatedAt": "2026-12-11T22:31:59.510Z",
+  "scores": {
+   "fun": 7,
+   "epic": 4,
+   "story": 6,
+   "acting": 7,
+   "audio": 10,
+   "visuals": 6,
+   "rewatch": 7,
+   "holdsUp": 6
+  }
+ },
  "1149947": {
   "verdict": "may",
   "updatedAt": "2026-10-06T15:11:26.654Z",
