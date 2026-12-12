@@ -2613,6 +2613,20 @@
    "holdsUp": 5
   }
  },
+ "9340": {
+  "verdict": "should",
+  "updatedAt": "2026-12-12T15:08:55.345Z",
+  "scores": {
+   "fun": 8,
+   "epic": 9,
+   "story": 6,
+   "acting": 6,
+   "visuals": 5,
+   "audio": 6,
+   "rewatch": 4,
+   "holdsUp": 5
+  }
+ },
  "9362": {
   "scores": {
    "fun": 8,
