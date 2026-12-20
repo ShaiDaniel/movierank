@@ -6506,10 +6506,19 @@
  },
  "tv-95480": {
   "verdict": "may",
-  "updatedAt": "2026-12-20T20:39:39.026Z",
+  "updatedAt": "2026-12-20T20:39:55.201Z",
   "scores": {
    "fun": 6,
-   "epic": 6
+   "epic": 6,
+   "story": 5,
+   "acting": 6,
+   "visuals": 5,
+   "audio": 4,
+   "rewatch": 4,
+   "holdsUp": 7,
+   "consistency": 5,
+   "ending": 5,
+   "binge": 7
   }
  }
 }
