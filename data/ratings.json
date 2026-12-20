@@ -6353,6 +6353,20 @@
    "holdsUp": 5
   }
  },
+ "1384216": {
+  "verdict": "should",
+  "updatedAt": "2026-12-20T23:11:18.100Z",
+  "scores": {
+   "fun": 9,
+   "epic": 5,
+   "story": 9,
+   "acting": 7,
+   "visuals": 7,
+   "audio": 7,
+   "rewatch": 6,
+   "holdsUp": 7
+  }
+ },
  "tv-126308": {
   "verdict": "should",
   "updatedAt": "2026-10-07T06:12:19.474Z",
