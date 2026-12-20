@@ -20,12 +20,15 @@ export function SeasonsPanel({ show, rating }: { show: Movie; rating?: Rating })
           return (
             <li key={s.n}>
               <span className="season-name">Season {s.n}</span>
-              <div className="bar-track" title={`${SITE.owner} watched ${seen} of ${s.episodes} episodes`}>
-                <div className="bar-fill" style={{ width: `${s.episodes ? Math.min(100, (seen / s.episodes) * 100) : 0}%` }} />
-              </div>
-              <span className="muted small">
-                {seen}/{s.episodes}
-              </span>
+              {/* Shows added on the site have no episode history: just the season's size. */}
+              {show.logged ? (
+                <span />
+              ) : (
+                <div className="bar-track" title={`${SITE.owner} watched ${seen} of ${s.episodes} episodes`}>
+                  <div className="bar-fill" style={{ width: `${s.episodes ? Math.min(100, (seen / s.episodes) * 100) : 0}%` }} />
+                </div>
+              )}
+              <span className="muted small">{show.logged ? `${s.episodes} episodes` : `${seen}/${s.episodes}`}</span>
               {note && <p className="season-note-text">“{note}”</p>}
             </li>
           );

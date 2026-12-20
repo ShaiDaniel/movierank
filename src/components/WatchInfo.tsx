@@ -28,7 +28,7 @@ function ShowWatchInfo({ movie }: { movie: Movie }) {
 }
 
 export function WatchInfo({ movie, rating }: { movie: Movie; rating?: Rating }) {
-  if (movie.kind === 'tv') return <ShowWatchInfo movie={movie} />;
+  if (movie.kind === 'tv' && !movie.logged) return <ShowWatchInfo movie={movie} />;
   const real = movie.plays.filter((p) => !p.backfilled);
   const earlier = movie.plays.filter((p) => p.backfilled);
   const times = movie.plays.length > 1 ? ` · ${movie.plays.length} times` : '';

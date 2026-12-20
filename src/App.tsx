@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AddMovieDialog, type AddPurpose } from './components/AddMovieDialog';
+import { AddShowDialog } from './components/AddShowDialog';
 import { FeaturedHero } from './components/FeaturedHero';
 import { FilterPanel } from './components/FilterPanel';
 import { MovieCard } from './components/MovieCard';
@@ -24,6 +25,7 @@ import {
   loadAll,
   onSaveStatus,
   saveNow,
+  saveLoggedShow,
   saveRating,
   saveWatch,
   saveWatchlistEntry,
@@ -42,7 +44,14 @@ const TABS: Tab[] = ['watched', 'recent', 'watchlist', 'suggestions', 'mylist', 
 
 export function App() {
   const [traktMovies, setTraktMovies] = useState<Movie[] | null>(null);
-  const [shows, setShows] = useState<Movie[]>([]);
+  const [traktShows, setTraktShows] = useState<Movie[]>([]);
+  const [loggedShows, setLoggedShows] = useState<Record<string, Movie>>({});
+  const [addingShow, setAddingShow] = useState(false);
+  // TV = shows from Trakt plus shows added on the site (Trakt's entry wins if both exist).
+  const shows = useMemo(() => {
+    const fromTrakt = new Set(traktShows.map((s) => s.key));
+    return [...traktShows, ...Object.values(loggedShows).filter((s) => s && !fromTrakt.has(s.key))];
+  }, [traktShows, loggedShows]);
   // Movies or TV: one switch for the whole site, kept in the URL (?k=tv).
   const [media, setMedia] = useState<'movies' | 'tv'>(() => (new URLSearchParams(location.search).get('k') === 'tv' ? 'tv' : 'movies'));
   const isTv = media === 'tv';
@@ -133,7 +142,8 @@ export function App() {
       .then((d) => {
         if (stale) return;
         setTraktMovies(d.movies);
-        setShows(d.shows);
+        setTraktShows(d.shows);
+        setLoggedShows(d.loggedShows);
         setWatches(d.watches);
         setLoggedMovies(d.loggedMovies);
         setRatings(d.ratings);
@@ -343,6 +353,11 @@ export function App() {
             📺 TV
           </button>
         </nav>
+        {ADMIN && isTv && (
+          <button type="button" className="btn" onClick={() => setAddingShow(true)}>
+            + Show
+          </button>
+        )}
         {ADMIN && !isTv && (
           <>
             <button type="button" className="btn" onClick={() => setAdding('watched')}>
@@ -528,6 +543,20 @@ export function App() {
             if (tab === 'watchlist') setTab('watched');
           }}
           onRemoveWatch={(at) => removeWatch(open.key, at)}
+          onRemoveShow={
+            open.logged
+              ? () => {
+                  const key = open.key;
+                  setOpenKey(null);
+                  setLoggedShows((all) => {
+                    const next = { ...all };
+                    delete next[key];
+                    return next;
+                  });
+                  saveLoggedShow(key, null);
+                }
+              : undefined
+          }
           onRate={(r) => rate(open.key, r)}
           onClose={closeModal}
           onStep={step}
@@ -538,6 +567,23 @@ export function App() {
             setFilters({ ...DEFAULT_FILTERS, sort: 'oldest', sagas: [code] });
             window.scrollTo({ top: 0 });
           }}
+        />
+      )}
+
+      {ADMIN && addingShow && (
+        <AddShowDialog
+          known={new Set(shows.map((s) => s.key))}
+          onAdded={(show) => {
+            setLoggedShows((all) => ({ ...all, [show.key]: show }));
+            saveLoggedShow(show.key, show);
+            setAddingShow(false);
+            setOpenKey(show.key); // straight to it, to set progress and rank it
+          }}
+          onOpen={(key) => {
+            setAddingShow(false);
+            setOpenKey(key);
+          }}
+          onClose={() => setAddingShow(false)}
         />
       )}
 

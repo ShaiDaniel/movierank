@@ -11,6 +11,8 @@ export const FILES = {
   watches: 'data/watches.json',
   watchesHistory: 'data/watches-history.jsonl',
   loggedMovies: 'data/logged-movies.json',
+  loggedShows: 'data/logged-shows.json',
+  loggedShowsHistory: 'data/logged-shows-history.jsonl',
 };
 
 const sortedJson = (obj) =>
@@ -23,6 +25,7 @@ const sortedJson = (obj) =>
  *   watches?:   { [key]: loggedWatch | null },
  *   watchlistMovies?: Movie[],  // catalog entries for newly added watchlist movies
  *   loggedMovies?: Movie[],     // catalog entries for logged watches Trakt does not know
+ *   loggedShows?: { [key]: show | null }, // TV shows added on the site (full catalog entries)
  * }
  * read(path) returns the file's current text (or null). Edits are merged per key
  * into the latest file, so changes made elsewhere in the meantime are kept.
@@ -33,6 +36,7 @@ export async function buildDataFiles(read, changes, at = new Date().toISOString(
     ['ratings', FILES.ratings, FILES.ratingsHistory, 'rating'],
     ['watchlist', FILES.watchlist, FILES.watchlistHistory, 'entry'],
     ['watches', FILES.watches, FILES.watchesHistory, 'entry'],
+    ['loggedShows', FILES.loggedShows, FILES.loggedShowsHistory, 'entry'],
   ];
   for (const [name, file, historyFile, field] of collections) {
     const edits = Object.entries(changes[name] ?? {});

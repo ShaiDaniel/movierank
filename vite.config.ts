@@ -15,9 +15,10 @@ const PUBLIC_DATA: Record<string, unknown> = {
   watches: {},
   'logged-movies': [],
   shows: [],
+  'logged-shows': {},
 };
 /** Files the admin UI may edit, one entry at a time. */
-const EDITABLE = new Set(['ratings', 'watchlist', 'watches']);
+const EDITABLE = new Set(['ratings', 'watchlist', 'watches', 'logged-shows']);
 
 function readBody(req: IncomingMessage) {
   return new Promise<string>((resolve, reject) => {
@@ -53,7 +54,7 @@ function dataPlugin(tmdbToken: string | undefined): Plugin {
             return json(200, readJsonFile(dataFile(`${file[1]}.json`), PUBLIC_DATA[file[1]]));
           }
 
-          const edit = url.pathname.match(/^\/__admin\/(\w+)\/([\w-]+)$/);
+          const edit = url.pathname.match(/^\/__admin\/([\w-]+)\/([\w-]+)$/);
           if (edit && EDITABLE.has(edit[1]) && (req.method === 'PUT' || req.method === 'DELETE')) {
             const value = req.method === 'PUT' ? JSON.parse(await readBody(req)) : null;
             setEntry(edit[1], edit[2], value);

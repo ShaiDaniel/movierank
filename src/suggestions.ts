@@ -316,3 +316,21 @@ export async function saveOwnerCreds(creds: OwnerCreds) {
   const { store, db } = await services();
   await store.setDoc(store.doc(db, 'owner', 'credentials'), creds);
 }
+
+/** TV show search with the public read-only TMDB key (for adding shows on the site). */
+export async function searchTvPublic(query: string): Promise<SearchResult[]> {
+  const res = await fetch(
+    `https://api.themoviedb.org/3/search/tv?api_key=${TMDB_PUBLIC_KEY}&include_adult=false&query=${encodeURIComponent(query)}`,
+  );
+  if (!res.ok) throw new Error(`Search failed (${res.status})`);
+  const d = await res.json();
+  return d.results
+    .slice(0, 10)
+    .map((m: { id: number; name: string; first_air_date?: string; poster_path: string | null; overview: string }) => ({
+      tmdb: m.id,
+      title: m.name,
+      year: m.first_air_date ? Number(m.first_air_date.slice(0, 4)) : null,
+      poster: m.poster_path,
+      overview: m.overview,
+    }));
+}

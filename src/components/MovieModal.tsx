@@ -31,6 +31,8 @@ interface Props {
   watch?: LoggedWatch;
   onLogWatch: (play: Play) => void;
   onRemoveWatch: (at: string) => void;
+  /** Set for a show added on the site: removes it from the TV list. */
+  onRemoveShow?: () => void;
   onRate: (update: Rating | ((prev: Rating) => Rating)) => void;
   onClose: () => void;
   onStep: (delta: number) => void;
@@ -39,7 +41,7 @@ interface Props {
   onSaga: (code: string) => void;
 }
 
-export function MovieModal({ startWithTrailer, movie, rating, movies, ratings, entry, onWatchlistChange, watch, onLogWatch, onRemoveWatch, onRate, onClose, onStep, onPerson, onSaga }: Props) {
+export function MovieModal({ startWithTrailer, movie, rating, movies, ratings, entry, onWatchlistChange, watch, onLogWatch, onRemoveWatch, onRemoveShow, onRate, onClose, onStep, onPerson, onSaga }: Props) {
   const ADMIN = useEditMode() !== null;
   const [editing, setEditing] = useState(false);
   const [trailer, setTrailer] = useState(false);
@@ -202,6 +204,15 @@ export function MovieModal({ startWithTrailer, movie, rating, movies, ratings, e
           </div>
 
           {movie.tv && <SeasonsPanel show={movie} rating={rating} />}
+          {ADMIN && onRemoveShow && (
+            <button
+              type="button"
+              className="link remove-link small"
+              onClick={() => confirm(`Remove ${movie.title} from your TV shows?`) && onRemoveShow()}
+            >
+              Remove this show (added on the site)
+            </button>
+          )}
 
           <Discussion movie={movie} rating={rating} />
 

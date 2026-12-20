@@ -5,10 +5,10 @@
 //              The GitHub token comes from Firestore, readable only by the owner.
 import { buildDataFiles, FILES } from '../shared/data-files.mjs';
 import { githubClient } from '../shared/github.mjs';
-import { catalogEntry, DETAILS_QUERY, trim } from '../shared/tmdb-core.mjs';
+import { catalogEntry, DETAILS_QUERY, trim, trimShow, TV_DETAILS_QUERY } from '../shared/tmdb-core.mjs';
 import { TMDB_PUBLIC_KEY } from './firebase-config';
 import { searchTmdbPublic } from './suggestions';
-import type { LoggedWatch, Movie, Rating, Ratings, SearchResult, Watches, Watchlist, WatchlistEntry } from './types';
+import type { LoggedWatch, Movie, Play, Rating, Ratings, SearchResult, Watches, Watchlist, WatchlistEntry } from './types';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -24,14 +24,14 @@ try {
   // Storage unavailable.
 }
 
-type Collection = 'ratings' | 'watchlist' | 'watchlist-movies' | 'watches' | 'logged-movies';
+type Collection = 'ratings' | 'watchlist' | 'watchlist-movies' | 'watches' | 'logged-movies' | 'logged-shows';
 
 /**
  * Files edited from the site. On the public site they're read straight from the repo, so a
  * saved rating shows up (after GitHub's ~5 minute cache) without redeploying the site; the
  * deploy workflow skips pushes that only touch these. The published copies are the fallback.
  */
-const USER_DATA = new Set(['ratings', 'watchlist', 'watches', 'watchlist-movies', 'logged-movies']);
+const USER_DATA = new Set(['ratings', 'watchlist', 'watches', 'watchlist-movies', 'logged-movies', 'logged-shows']);
 const REPO_RAW = 'https://raw.githubusercontent.com/ShaiDaniel/movierank/main/data';
 
 async function getJson<T>(name: string): Promise<T> {
@@ -58,6 +58,8 @@ export interface SiteData {
   watchlist: Watchlist;
   watches: Watches;
   loggedMovies: Movie[];
+  /** TV shows added on the site, keyed like data/shows.json entries ("tv-<tmdb id>"). */
+  loggedShows: Record<string, Movie>;
 }
 
 /** Everything the site shows. When editing on GitHub, user data comes from the repo head (the deploy may lag). */
@@ -76,7 +78,7 @@ export async function loadAll(): Promise<SiteData> {
   };
   const load = <T,>(name: keyof typeof PUBLIC_NAME, fallback: T) =>
     mode === 'github' ? fromRepo<T>(name, fallback) : getJson<T>(PUBLIC_NAME[name]);
-  const [movies, shows, ratings, watchlistMovies, watchlist, watches, loggedMovies] = await Promise.all([
+  const [movies, shows, ratings, watchlistMovies, watchlist, watches, loggedMovies, loggedShows] = await Promise.all([
     getJson<Movie[]>('movies'),
     getJson<Movie[]>('shows').catch(() => [] as Movie[]),
     load<Ratings>('ratings', {}),
@@ -84,6 +86,7 @@ export async function loadAll(): Promise<SiteData> {
     load<Watchlist>('watchlist', {}),
     load<Watches>('watches', {}),
     load<Movie[]>('loggedMovies', []),
+    load<Record<string, Movie>>('loggedShows', {}),
   ]);
   return {
     movies,
@@ -93,6 +96,7 @@ export async function loadAll(): Promise<SiteData> {
     watches: withUnsaved('watches', watches),
     watchlistMovies: withPendingMovies('watchlist-movies', watchlistMovies),
     loggedMovies: withPendingMovies('logged-movies', loggedMovies),
+    loggedShows: withUnsaved('logged-shows', loggedShows),
   };
 }
 
@@ -103,6 +107,7 @@ const PUBLIC_NAME = {
   watchlistMovies: 'watchlist-movies',
   watches: 'watches',
   loggedMovies: 'logged-movies',
+  loggedShows: 'logged-shows',
 } as const;
 
 function withPendingMovies(collection: Collection, loaded: Movie[]): Movie[] {
@@ -241,6 +246,7 @@ async function flushGithub() {
     watches: {} as Record<string, unknown>,
     watchlistMovies: [] as unknown[],
     loggedMovies: [] as unknown[],
+    loggedShows: {} as Record<string, unknown>,
   };
   for (const [id, value] of Object.entries(snapshot)) {
     const [collection, key] = id.split('/');
@@ -249,6 +255,7 @@ async function flushGithub() {
     else if (collection === 'watches') changes.watches[key] = value;
     else if (collection === 'watchlist-movies' && value) changes.watchlistMovies.push(value);
     else if (collection === 'logged-movies' && value) changes.loggedMovies.push(value);
+    else if (collection === 'logged-shows') changes.loggedShows[key] = value;
   }
   committing = true;
   notify();
@@ -342,4 +349,25 @@ export async function fetchMovieDetails(tmdbId: number, catalog: 'watchlist' | '
   const res = await fetch(`/__admin/tmdb/movie/${tmdbId}?catalog=${catalog}`, { method: 'POST' });
   if (!res.ok) throw new Error(`Could not load movie details (${res.status})`);
   return res.json();
+}
+
+// --- TV shows added on the site -------------------------------------------------
+
+export const saveLoggedShow = (key: string, show: Movie | null) => save('logged-shows', key, show);
+
+/** A show as the site stores it: TMDB details, the dates watched, and no episode history. */
+export async function fetchShowDetails(tmdbId: number, play: Play): Promise<Movie> {
+  const res = await fetch(`https://api.themoviedb.org/3/tv/${tmdbId}${TV_DETAILS_QUERY}&api_key=${TMDB_PUBLIC_KEY}`);
+  if (!res.ok) throw new Error(`Could not load show details (${res.status})`);
+  const t = trimShow(await res.json());
+  const key = `tv-${tmdbId}`;
+  const entry = catalogEntry({ key, title: t.title, year: null, ids: { tmdb: tmdbId, imdb: null } }, t) as Movie;
+  return {
+    ...entry,
+    kind: 'tv',
+    logged: true,
+    plays: [play],
+    // Episodes aren't tracked for shows added here; progress is set on the show page.
+    tv: { ...t.tv, seen: 0, perSeason: {} },
+  };
 }

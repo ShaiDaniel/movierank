@@ -15,6 +15,8 @@ const FILES = [
   'data/watches.json',
   'data/watches-history.jsonl',
   'data/logged-movies.json',
+  'data/logged-shows.json',
+  'data/logged-shows-history.jsonl',
 ].filter((f) => fs.existsSync(path.join(ROOT, f)));
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
 

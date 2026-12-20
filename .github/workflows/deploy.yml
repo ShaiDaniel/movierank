@@ -16,6 +16,8 @@ on:
       - 'data/watches.json'
       - 'data/watches-history.jsonl'
       - 'data/logged-movies.json'
+      - 'data/logged-shows.json'
+      - 'data/logged-shows-history.jsonl'
   workflow_dispatch:
 
 permissions:

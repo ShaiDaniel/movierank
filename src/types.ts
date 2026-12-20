@@ -34,6 +34,8 @@ export interface Movie {
   key: string;
   /** Set for TV shows; movies have none. */
   kind?: 'tv';
+  /** A show added on the site (not from Trakt): dates watched, but no episode history. */
+  logged?: boolean;
   tv?: TvInfo;
   ids: { trakt?: number; tmdb: number | null; imdb: string | null; slug?: string };
   plays: Play[];
