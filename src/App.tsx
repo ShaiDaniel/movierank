@@ -311,9 +311,25 @@ export function App() {
     setTrailerFor(null);
   }, []);
   // E.g. a movie just removed from the watchlist: drop it from the URL too.
+  // A shared link (?m=<key>) doesn't say which list the title is on, and it may have moved
+  // since, so on arrival switch to the list that has it.
+  const arrived = useRef(false);
   useEffect(() => {
-    if (movies && openKey && !open) setOpenKey(null);
-  }, [movies, openKey, open]);
+    if (!movies) return;
+    const arriving = !arrived.current;
+    arrived.current = true;
+    if (!openKey || open) return;
+    if (arriving && watchedKeys.has(openKey)) {
+      setMedia('movies');
+      setTab('watched');
+    } else if (arriving && shows.some((m) => m.key === openKey)) {
+      setMedia('tv');
+      setTab('watched');
+    } else if (arriving && listed.some((m) => m.key === openKey)) {
+      setMedia('movies');
+      setTab('watchlist');
+    } else setOpenKey(null);
+  }, [movies, openKey, open, watchedKeys, shows, listed]);
 
   const noun = isTv ? "shows" : "movies";
   const ratedCount = catalog.filter((m) => ratings[m.key]?.verdict).length;

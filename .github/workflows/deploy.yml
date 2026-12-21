@@ -18,6 +18,9 @@ on:
       - 'data/logged-movies.json'
       - 'data/logged-shows.json'
       - 'data/logged-shows-history.jsonl'
+  # Daily, so the verdicts in link previews (built into each title's page) stay fresh.
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:

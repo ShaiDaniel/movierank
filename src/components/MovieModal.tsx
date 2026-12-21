@@ -9,6 +9,7 @@ import { RatingSummary } from './RatingSummary';
 import { SeasonsPanel } from './SeasonsPanel';
 import { UNIVERSE_NAME } from '../../shared/universes.mjs';
 import { sagaName } from '../filters';
+import { ShareButton } from './ShareButton';
 import { StremioButton } from './StremioButton';
 import { ChallengeButton, ChallengePanel, MyListButton } from './SocialBits';
 import { averageScore } from '../filters';
@@ -148,10 +149,11 @@ export function MovieModal({ startWithTrailer, movie, rating, movies, ratings, e
                 )}
                 {movie.ids.imdb && <StremioButton imdb={movie.ids.imdb} type={movie.tv ? 'series' : 'movie'} />}
                 {movie.ids.tmdb && (
-                  <a className="btn" href={`https://www.themoviedb.org/movie/${movie.ids.tmdb}`} target="_blank" rel="noreferrer">
+                  <a className="btn" href={`https://www.themoviedb.org/${movie.tv ? 'tv' : 'movie'}/${movie.ids.tmdb}`} target="_blank" rel="noreferrer">
                     TMDB {movie.tmdbRating ? `★ ${movie.tmdbRating}` : ''}
                   </a>
                 )}
+                <ShareButton movie={movie} />
                 <MyListButton movie={movie} />
                 {!movie.tv && <ChallengeButton rating={rating} onOpen={() => setChallenging(true)} />}
                 {ADMIN && !entry && (

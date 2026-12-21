@@ -3,6 +3,8 @@ import type { ScoreId, VerdictId } from './types';
 export const SITE = {
   title: 'MovieRank',
   owner: 'Shai',
+  /** The public address, used for shared links. */
+  url: 'https://shaidaniel.github.io/movierank/',
   /** Matches TRACKING_START in scripts/import-trakt.mjs. */
   trackingStartLabel: 'Aug 2017',
 };
@@ -47,5 +49,5 @@ export const scoresFor = (kind?: 'tv') => SCORES.filter((s) => kind === 'tv' || 
 export const MAJOR_STREAMERS = ['Netflix', 'HBO Max', 'Amazon Prime Video', 'Apple TV', 'Apple TV+', 'Disney Plus'];
 export const isMajorStreamer = (name: string) => MAJOR_STREAMERS.includes(name);
 
-export const tmdbImage = (path: string | null | undefined, size: 'w92' | 'w185' | 'w342' | 'w780' | 'w1280') =>
+export const tmdbImage = (path: string | null | undefined, size: 'w92' | 'w185' | 'w342' | 'w500' | 'w780' | 'w1280') =>
   path ? `https://image.tmdb.org/t/p/${size}${path}` : null;

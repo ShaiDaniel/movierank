@@ -4,6 +4,8 @@ import type { IncomingMessage } from 'node:http';
 // MOVIERANK_DATA (read in store.mjs) lets tests run against a scratch copy instead of the real data.
 import { dataFile, readJsonFile, setEntry, writeJsonAtomic } from './scripts/store.mjs';
 import { withImdbRating } from './scripts/imdb.mjs';
+import { mergeWatched } from './src/watches';
+import { NOT_FOUND_PAGE, sharePages } from './src/share-pages';
 import { catalogEntry, loadDetails, searchMovies } from './scripts/tmdb.mjs';
 
 /** Data files the site loads, with what to serve when one doesn't exist yet. */
@@ -96,6 +98,17 @@ function dataPlugin(tmdbToken: string | undefined): Plugin {
           source: JSON.stringify(readJsonFile(dataFile(`${name}.json`), fallback)),
         });
       }
+
+      // A page per title for link previews, and a fallback for titles added since this build.
+      const read = (name: string) => readJsonFile(dataFile(`${name}.json`), PUBLIC_DATA[name]);
+      const watched = mergeWatched(read('movies'), [...read('logged-movies'), ...read('watchlist-movies')], read('watches'));
+      const pages = sharePages(
+        [watched, read('shows'), Object.values(read('logged-shows')), read('watchlist-movies')],
+        read('ratings'),
+        read('watchlist'),
+        new Set(watched.map((m) => m.key)),
+      );
+      for (const [fileName, source] of [...pages, ['404.html', NOT_FOUND_PAGE]]) this.emitFile({ type: 'asset', fileName, source });
     },
   };
 }
