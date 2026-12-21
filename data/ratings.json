@@ -497,6 +497,20 @@
    "holdsUp": 7
   }
  },
+ "180": {
+  "verdict": "should",
+  "updatedAt": "2026-12-21T09:16:16.420Z",
+  "scores": {
+   "fun": 8,
+   "epic": 7,
+   "story": 8,
+   "acting": 7,
+   "visuals": 8,
+   "audio": 5,
+   "rewatch": 4,
+   "holdsUp": 6
+  }
+ },
  "187": {
   "verdict": "neutral",
   "updatedAt": "2026-10-13T09:37:19.103Z",
@@ -1032,6 +1046,20 @@
    "holdsUp": 3
   },
   "updatedAt": "2026-10-07T05:15:56.318Z"
+ },
+ "594": {
+  "verdict": "may",
+  "updatedAt": "2026-12-21T09:17:44.747Z",
+  "scores": {
+   "fun": 5,
+   "epic": 7,
+   "story": 8,
+   "acting": 8,
+   "visuals": 5,
+   "audio": 4,
+   "rewatch": 5,
+   "holdsUp": 4
+  }
  },
  "598": {
   "scores": {
@@ -1682,6 +1710,20 @@
    "holdsUp": 3
   }
  },
+ "813": {
+  "verdict": "should",
+  "updatedAt": "2026-12-21T09:18:49.877Z",
+  "scores": {
+   "fun": 9,
+   "epic": 7,
+   "story": 4,
+   "acting": 6,
+   "visuals": 5,
+   "audio": 5,
+   "rewatch": 5,
+   "holdsUp": 3
+  }
+ },
  "819": {
   "verdict": "may",
   "updatedAt": "2026-10-07T05:17:05.295Z",
@@ -2112,6 +2154,20 @@
   },
   "updatedAt": "2026-10-05T19:57:22.084Z",
   "verdict": "may"
+ },
+ "1813": {
+  "verdict": "should",
+  "updatedAt": "2026-12-21T09:14:06.342Z",
+  "scores": {
+   "fun": 7,
+   "epic": 8,
+   "story": 8,
+   "acting": 7,
+   "visuals": 6,
+   "audio": 5,
+   "rewatch": 3,
+   "holdsUp": 7
+  }
  },
  "1830": {
   "scores": {
@@ -3032,6 +3088,20 @@
    "holdsUp": 5
   }
  },
+ "19913": {
+  "verdict": "shouldnot",
+  "updatedAt": "2026-12-21T09:19:54.116Z",
+  "scores": {
+   "fun": 2,
+   "epic": 7,
+   "story": 5,
+   "acting": 7,
+   "visuals": 5,
+   "audio": 4,
+   "rewatch": 1,
+   "holdsUp": 4
+  }
+ },
  "19995": {
   "verdict": "may",
   "updatedAt": "2026-10-06T15:13:11.761Z",
@@ -3379,6 +3449,20 @@
    "holdsUp": 4
   }
  },
+ "65754": {
+  "verdict": "may",
+  "updatedAt": "2026-12-21T09:17:12.842Z",
+  "scores": {
+   "fun": 5,
+   "epic": 6,
+   "story": 8,
+   "acting": 7,
+   "visuals": 6,
+   "audio": 5,
+   "rewatch": 3,
+   "holdsUp": 6
+  }
+ },
  "68718": {
   "scores": {
    "fun": 8,
@@ -3405,6 +3489,20 @@
    "holdsUp": 6
   },
   "updatedAt": "2026-10-05T19:57:29.419Z"
+ },
+ "68734": {
+  "verdict": "should",
+  "updatedAt": "2026-12-21T09:19:15.492Z",
+  "scores": {
+   "fun": 6,
+   "epic": 7,
+   "story": 9,
+   "acting": 8,
+   "visuals": 6,
+   "audio": 4,
+   "rewatch": 4,
+   "holdsUp": 6
+  }
  },
  "70160": {
   "verdict": "should",
@@ -3769,6 +3867,20 @@
    "holdsUp": 5
   }
  },
+ "138843": {
+  "verdict": "may",
+  "updatedAt": "2026-12-21T09:13:22.640Z",
+  "scores": {
+   "fun": 5,
+   "epic": 7,
+   "story": 6,
+   "acting": 6,
+   "visuals": 7,
+   "audio": 6,
+   "rewatch": 4,
+   "holdsUp": 5
+  }
+ },
  "140607": {
   "verdict": "should",
   "scores": {
@@ -3919,6 +4031,20 @@
    "holdsUp": 4
   },
   "updatedAt": "2026-10-05T20:10:12.996Z"
+ },
+ "190859": {
+  "verdict": "may",
+  "updatedAt": "2026-12-21T09:15:00.649Z",
+  "scores": {
+   "fun": 7,
+   "epic": 4,
+   "story": 8,
+   "acting": 6,
+   "visuals": 5,
+   "audio": 4,
+   "rewatch": 4,
+   "holdsUp": 5
+  }
  },
  "205596": {
   "verdict": "should",
@@ -4394,6 +4520,20 @@
    "holdsUp": 5
   }
  },
+ "300671": {
+  "verdict": "may",
+  "updatedAt": "2026-12-21T09:18:21.193Z",
+  "scores": {
+   "fun": 6,
+   "epic": 4,
+   "story": 6,
+   "acting": 7,
+   "visuals": 7,
+   "audio": 6,
+   "rewatch": 5,
+   "holdsUp": 6
+  }
+ },
  "302946": {
   "verdict": "should",
   "updatedAt": "2026-10-07T05:22:54.141Z",
@@ -4685,6 +4825,20 @@
    "holdsUp": 4
   },
   "updatedAt": "2026-10-05T20:07:45.702Z"
+ },
+ "339403": {
+  "verdict": "may",
+  "updatedAt": "2026-12-21T09:15:45.042Z",
+  "scores": {
+   "fun": 8,
+   "epic": 5,
+   "story": 7,
+   "acting": 7,
+   "visuals": 6,
+   "audio": 6,
+   "rewatch": 4,
+   "holdsUp": 5
+  }
  },
  "340666": {
   "verdict": "neutral",
@@ -5018,6 +5172,20 @@
    "audio": 7,
    "rewatch": 5,
    "holdsUp": 6
+  }
+ },
+ "425909": {
+  "verdict": "may",
+  "updatedAt": "2026-12-21T09:20:24.041Z",
+  "scores": {
+   "fun": 7,
+   "epic": 5,
+   "story": 5,
+   "acting": 6,
+   "visuals": 7,
+   "audio": 5,
+   "rewatch": 4,
+   "holdsUp": 5
   }
  },
  "429617": {
