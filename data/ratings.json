@@ -1089,16 +1089,17 @@
  },
  "604": {
   "scores": {
-   "fun": 9,
    "epic": 8,
-   "story": 8,
-   "acting": 7,
+   "fun": 7,
+   "story": 7,
+   "acting": 6,
    "visuals": 8,
    "audio": 6,
    "rewatch": 6,
-   "holdsUp": 4
+   "holdsUp": 6
   },
-  "updatedAt": "2026-10-07T05:12:40.046Z"
+  "updatedAt": "2026-12-21T09:12:01.820Z",
+  "verdict": "must"
  },
  "605": {
   "verdict": "must",
