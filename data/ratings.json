@@ -207,6 +207,20 @@
    "holdsUp": 7
   }
  },
+ "90": {
+  "verdict": "must",
+  "updatedAt": "2026-12-21T09:24:00.046Z",
+  "scores": {
+   "fun": 9,
+   "epic": 8,
+   "story": 6,
+   "acting": 7,
+   "visuals": 6,
+   "audio": 6,
+   "rewatch": 6,
+   "holdsUp": 6
+  }
+ },
  "98": {
   "scores": {
    "epic": 8,
@@ -1946,6 +1960,20 @@
    "holdsUp": 6
   }
  },
+ "1271": {
+  "verdict": "should",
+  "updatedAt": "2026-12-21T09:23:06.552Z",
+  "scores": {
+   "fun": 8,
+   "epic": 8,
+   "story": 8,
+   "acting": 7,
+   "visuals": 8,
+   "audio": 6,
+   "rewatch": 6,
+   "holdsUp": 7
+  }
+ },
  "1359": {
   "verdict": "shouldnot",
   "updatedAt": "2026-10-13T09:41:16.865Z",
@@ -2738,6 +2766,20 @@
    "rewatch": 6
   }
  },
+ "9603": {
+  "verdict": "should",
+  "updatedAt": "2026-12-21T09:24:51.283Z",
+  "scores": {
+   "fun": 8,
+   "epic": 8,
+   "story": 6,
+   "acting": 7,
+   "visuals": 6,
+   "audio": 5,
+   "rewatch": 4,
+   "holdsUp": 4
+  }
+ },
  "9737": {
   "verdict": "may",
   "updatedAt": "2026-10-05T20:39:17.705Z",
@@ -3281,6 +3323,20 @@
    "holdsUp": 4
   },
   "updatedAt": "2026-10-05T20:39:32.907Z"
+ },
+ "44264": {
+  "verdict": "may",
+  "updatedAt": "2026-12-21T09:22:41.816Z",
+  "scores": {
+   "fun": 5,
+   "epic": 6,
+   "story": 7,
+   "acting": 7,
+   "visuals": 5,
+   "audio": 4,
+   "rewatch": 4,
+   "holdsUp": 4
+  }
  },
  "44639": {
   "verdict": "neutral",
@@ -6245,6 +6301,20 @@
   },
   "updatedAt": "2026-10-05T20:07:07.406Z"
  },
+ "842924": {
+  "verdict": "may",
+  "updatedAt": "2026-12-21T09:22:21.897Z",
+  "scores": {
+   "fun": 7,
+   "epic": 4,
+   "story": 8,
+   "acting": 7,
+   "visuals": 6,
+   "audio": 4,
+   "rewatch": 4,
+   "holdsUp": 5
+  }
+ },
  "843847": {
   "verdict": "may",
   "updatedAt": "2026-10-15T08:48:32.280Z",
@@ -6340,6 +6410,20 @@
    "rewatch": 4,
    "holdsUp": 6
   }
+ },
+ "945961": {
+  "verdict": "should",
+  "scores": {
+   "fun": 7,
+   "epic": 7,
+   "story": 6,
+   "acting": 6,
+   "visuals": 7,
+   "audio": 5,
+   "rewatch": 5,
+   "holdsUp": 4
+  },
+  "updatedAt": "2026-12-21T09:23:33.184Z"
  },
  "986056": {
   "verdict": "may",
