@@ -6567,6 +6567,20 @@
    "rewatch": 5
   }
  },
+ "696506": {
+  "verdict": "should",
+  "updatedAt": "2026-12-24T23:20:25.635Z",
+  "scores": {
+   "fun": 8,
+   "epic": 5,
+   "story": 9,
+   "acting": 7,
+   "visuals": 6,
+   "audio": 5,
+   "rewatch": 4,
+   "holdsUp": 6
+  }
+ },
  "697843": {
   "verdict": "may",
   "updatedAt": "2026-11-10T09:08:50.656Z",
