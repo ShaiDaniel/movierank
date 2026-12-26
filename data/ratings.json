@@ -2697,6 +2697,18 @@
    "holdsUp": 5
   }
  },
+ "8326": {
+  "verdict": "may",
+  "updatedAt": "2026-12-26T00:45:14.021Z",
+  "scores": {
+   "fun": 8,
+   "epic": 4,
+   "story": 8,
+   "acting": 7,
+   "visuals": 5,
+   "audio": 4
+  }
+ },
  "8358": {
   "verdict": "may",
   "updatedAt": "2026-10-05T18:57:00.569Z",
