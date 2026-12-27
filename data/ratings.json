@@ -2699,14 +2699,16 @@
  },
  "8326": {
   "verdict": "may",
-  "updatedAt": "2026-12-26T00:45:14.021Z",
+  "updatedAt": "2026-12-26T00:45:20.966Z",
   "scores": {
    "fun": 8,
    "epic": 4,
    "story": 8,
    "acting": 7,
    "visuals": 5,
-   "audio": 4
+   "audio": 4,
+   "rewatch": 4,
+   "holdsUp": 5
   }
  },
  "8358": {
