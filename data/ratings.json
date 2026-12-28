@@ -7056,16 +7056,16 @@
  },
  "1457866": {
   "verdict": "should",
-  "updatedAt": "2026-12-27T23:49:25.419Z",
+  "updatedAt": "2026-12-27T23:50:14.930Z",
   "scores": {
    "fun": 9,
-   "epic": 6,
-   "story": 8,
+   "story": 9,
    "acting": 8,
    "visuals": 7,
    "audio": 6,
    "rewatch": 6,
-   "holdsUp": 6
+   "holdsUp": 6,
+   "epic": 7
   }
  },
  "1482168": {
