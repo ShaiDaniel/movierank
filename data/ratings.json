@@ -6721,6 +6721,20 @@
   },
   "updatedAt": "2026-10-05T20:07:07.406Z"
  },
+ "826510": {
+  "verdict": "may",
+  "updatedAt": "2027-01-01T11:27:39.546Z",
+  "scores": {
+   "fun": 8,
+   "epic": 5,
+   "story": 7,
+   "acting": 6,
+   "visuals": 7,
+   "audio": 4,
+   "rewatch": 5,
+   "holdsUp": 6
+  }
+ },
  "842924": {
   "verdict": "may",
   "updatedAt": "2026-12-21T09:22:21.897Z",

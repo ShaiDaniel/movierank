@@ -943,3 +943,4 @@
 {"at":"2026-12-27T23:49:32.169Z","key":"1457866","rating":{"verdict":"should","updatedAt":"2026-12-27T23:49:25.419Z","scores":{"fun":9,"epic":6,"story":8,"acting":8,"visuals":7,"audio":6,"rewatch":6,"holdsUp":6}},"by":"site"}
 {"at":"2026-12-28T00:00:34.205Z","key":"1457866","rating":{"verdict":"should","updatedAt":"2026-12-27T23:50:14.930Z","scores":{"fun":9,"story":9,"acting":8,"visuals":7,"audio":6,"rewatch":6,"holdsUp":6,"epic":7}},"by":"site"}
 {"at":"2026-12-28T13:14:35.974Z","key":"384018","rating":{"verdict":"neutral","updatedAt":"2026-12-28T13:14:27.910Z","scores":{"fun":8,"epic":7,"story":4,"acting":5,"visuals":8,"audio":4,"rewatch":5,"holdsUp":5}},"by":"site"}
+{"at":"2027-01-01T11:27:45.048Z","key":"826510","rating":{"verdict":"may","updatedAt":"2027-01-01T11:27:39.546Z","scores":{"fun":8,"epic":5,"story":7,"acting":6,"visuals":7,"audio":4,"rewatch":5,"holdsUp":6}},"by":"site"}
